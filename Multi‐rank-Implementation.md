@@ -1,4 +1,3 @@
-# Multi-rank Implementation
 A small guide to those attempting to implement Multi-ranks into their mods
 > Note: these do not currently affect cards called by is_face
 
