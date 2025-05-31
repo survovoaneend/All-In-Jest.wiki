@@ -204,11 +204,13 @@ local function alias(x)
   return x
 end
 ```
-You will want to check `id == b` for the card to include its own rank in calculations    
+You will want to check `id == b` for the card to include its own rank in calculations.    
 
-You can check for multiple values by doing something like this `({[11]=true, [12]=true, [13]=true, [14]=true})[b]` which compares to see if `b` is any of the provided values    
+You can check for multiple values by doing something like this `({[11]=true, [12]=true, [13]=true, [14]=true})[b]` which compares to see if `b` is any of the provided values.    
 
 You can also check for anything that the card may have like Enhancements, Abilities, and Suits.
+
+You may notice that i tend to `return 11` in certain cases below, this is because if i do so `id` and the comparing value `b` will be the same.
 ### Examples:
 ```lua
 local function alias(x)
