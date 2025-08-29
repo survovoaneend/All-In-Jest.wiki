@@ -62,17 +62,6 @@ if context.all_in_jest and context.all_in_jest.using_ability then
 }
 ```
 ---
-This context is used whenever a cards suit is changed.
-```lua
-if context.all_in_jest and context.all_in_jest.suit_changed then 
-{
-    new_suit = new_suit,
-    old_suit = self.base.suit,  
-    other_card = self,
-    suit_changed = true,
-}
-```
----
 This context triggers right before using a consumable.
 ```lua
 if context.all_in_jest and context.all_in_jest.before_using_consumeable then 
@@ -80,35 +69,6 @@ if context.all_in_jest and context.all_in_jest.before_using_consumeable then
     area = area,
     consumeable = self, 
     before_using_consumeable = true,
-}
-```
----
-This context is used whenever a tag is created, can be used to duplicate tags.
-```lua
-if context.all_in_jest and context.all_in_jest.tag_added then 
-{
-    tag = _tag, 
-    duplicate_tag = _tag.config.jest_tag_duplicate_trigger -- Checks whether the created tag is a duplicate 
-    tag_added = true,
-}
-```
----
-This context is triggered whenever the current ante changes.
-```lua
-if context.all_in_jest and context.all_in_jest.ease_ante then 
-{
-    mod = mod, -- The amount of antes, usually 1
-    ease_ante = true,
-}
-```
----
-This context is triggered whenever money changes.
-```lua
-if context.jest_money_earned then 
-{
-    jest_earned_amount = to_big(mod),
-    jest_earned_sign = sign, -- Weather it increases or decreases, usually "+" or "-"
-    jest_money_earned = true,
 }
 ```
 ---
