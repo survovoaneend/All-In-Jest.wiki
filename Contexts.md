@@ -52,13 +52,24 @@ if context.all_in_jest and context.all_in_jest.drew_cards then
 ```
 ---
 ### Other Contexts
-This context is triggers whenever a joker with an ability is used.
+This context is triggered whenever a joker with an ability is used.
 ```lua
 if context.all_in_jest and context.all_in_jest.using_ability then 
 {
     area = card.from_area,
     card = card,
     using_ability = true,
+}
+```
+---
+This context is used for modifying cards from a booster pack when opening them.
+```lua
+if context.all_in_jest and context.all_in_jest.modify_booster_cards then 
+{
+    modify_booster_cards = true,
+    card = self, -- The Booster Pack
+    using_ability = true, -- Check if true if you're modifying the cards before they appear
+    pack_cards = pack_cards, -- Cards in pack
 }
 ```
 ---
