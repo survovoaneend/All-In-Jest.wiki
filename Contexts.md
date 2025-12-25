@@ -100,6 +100,15 @@ if context.jest_destroying_card then
     jest_destroying_card = true,
 }
 ```
+This context is called right before the items in shop are actually rerolled, instead of after.
+```lua
+if context.all_in_jest and context.all_in_jest.before_reroll_shop then 
+{
+    before_reroll_shop = true,
+    cost = reroll_cost, -- Self explanatory
+}
+```
+---
 ---
 This context is used whenever shop starts, usually used for adding stuff or changing initial stuff in shop.
 ```lua
