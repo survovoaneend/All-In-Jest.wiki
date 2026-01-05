@@ -74,6 +74,16 @@ if context.all_in_jest and context.all_in_jest.modify_booster_cards then
 }
 ```
 ---
+This context is used for modifying or changing cards from a booster pack before they are created.
+```lua
+if context.all_in_jest and context.all_in_jest.before_create_booster_cards then 
+{
+    before_create_booster_cards = true,
+    card = self, -- The Booster Pack
+    pack_card = card, -- Cards in pack (call for each card in the pack)
+}
+```
+---
 This context triggers right before using a consumable.
 ```lua
 if context.all_in_jest and context.all_in_jest.before_using_consumeable then 
