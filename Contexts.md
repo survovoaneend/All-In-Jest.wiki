@@ -70,6 +70,7 @@ if context.all_in_jest and context.all_in_jest.modify_booster_cards then
     card = self, -- The Booster Pack
     using_ability = true, -- Check if true if you're modifying the cards before they appear
     pack_cards = pack_cards, -- Cards in pack
+    before_added = true -- There is a separate context call with this being true and false (nil) this call before the cards are added and after
 }
 ```
 ---
